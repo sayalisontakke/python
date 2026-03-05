@@ -1,0 +1,11 @@
+class String:
+    def long(self, s):
+        seen = {}
+        start = res = 0
+        for end, char in enumerate(s):
+            if char in seen and start <= seen[char]:
+                start = seen[char] + 1
+            else:
+                res = max(res, end - start + 1)
+            seen[char] = end
+        return res
